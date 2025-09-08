@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" href="WhatsApp Image 2025-09-06 at 14.24.59_466f2aaf.jpg">
+  <meta charset="UTF-8">
+  <title>EduPath</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: linear-gradient(rgba(173,216,230,0.2), rgba(152,251,152,0.2));
+      text-align: center;
+    }
+    section {
+      display: none;
+      padding: 20px;
+      animation: fadeIn 0.6s;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    h1,h2 { color: #003366; }
+    input, textarea, select {
+      padding: 8px; margin: 8px; width: 80%;
+      border: 1px solid #ccc; border-radius: 8px;
+      background: rgba(255,255,255,0.7);
+    }
+    button {
+      padding: 10px 20px; margin: 10px;
+      border: none; border-radius: 12px;
+      background: rgba(173,216,230,0.8);
+      cursor: pointer; transition: 0.3s;
+    }
+    button:hover { transform: scale(1.05); background: rgba(152,251,152,0.8);}
+    .card {
+      background: rgba(255,255,255,0.7);
+      margin: 10px auto; padding: 15px;
+      border-radius: 15px; width: 80%;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      text-align: left;
+    }
+  </style>
+</head>
+<body onload="navigateTo('signup')">
+
+  <!-- Signup -->
+  <section id="signup">
+    <h1>EduPath</h1>
+    <h2>Sign Up</h2>
+    <input type="text" id="suName" placeholder="Name"><br>
+    <input type="email" id="suEmail" placeholder="Email"><br>
+    <input type="password" id="suPass" placeholder="Password"><br>
+    <button onclick="navigateTo('profile')">Sign Up</button>
+  </section>
+
+  <!-- Profile -->
+  <section id="profile">
+    <h2>Profile Setup</h2>
+    <input type="text" placeholder="Name">
+    <input type="number" placeholder="Age">
+    <input type="text" placeholder="Education Level">
+    <input type="text" placeholder="Address">
+    <input type="text" placeholder="Mobile Number">
+    <input type="email" placeholder="Email">
+    <input type="text" placeholder="Favorite Subject"><br>
+    <button onclick="navigateTo('home')">Save & Continue</button>
+  </section>
+
+  <!-- Home -->
+  <section id="home">
+    <h2>Welcome to EduPath</h2>
+    <button onclick="navigateTo('clg-guidance')">🎓 College Guidance</button>
+    <button onclick="navigateTo('competitions')">🏆 Competitions</button>
+    <button onclick="navigateTo('interview-prep')">💼 Interview Prep</button>
+  </section>
+
+  <!-- College Guidance -->
+  <section id="clg-guidance">
+    <h2>College Guidance</h2>
+    <p>Do you want suggestions?</p>
+    <button onclick="navigateTo('quiz')">Yes, Suggest Me</button>
+    <button onclick="navigateTo('courses')">No, I Know My Path</button><br>
+    <button onclick="navigateTo('home')">⬅ Back</button>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz">
+    <h2>Course Suggestion Quiz</h2>
+    <div class="card">
+      <p>Q1: Which subject do you like most?</p>
+      <select id="q1">
+        <option>Math</option><option>Biology</option><option>Computer</option>
+      </select>
+      <p>Q2: Do you enjoy practical labs?</p>
+      <select id="q2">
+        <option>Yes</option><option>No</option>
+      </select>
+      <p>Q3: Do you want to work in tech?</p>
+      <select id="q3">
+        <option>Yes</option><option>No</option>
+      </select>
+    </div>
+    <button onclick="suggestCourse()">Submit</button><br>
+    <button onclick="navigateTo('clg-guidance')">⬅ Back</button>
+  </section>
+
+  <!-- Courses -->
+  <section id="courses">
+    <h2>Courses</h2>
+    <div class="card">
+      <p>B.Tech Computer Science</p>
+      <button onclick="navigateTo('colleges')">View Colleges</button>
+    </div>
+    <div class="card">
+      <p>B.Sc Biology</p>
+      <button onclick="navigateTo('colleges')">View Colleges</button>
+    </div>
+    <button onclick="navigateTo('clg-guidance')">⬅ Back</button>
+  </section>
+
+  <!-- Colleges -->
+  <section id="colleges">
+    <h2>Colleges Available</h2>
+    <div class="card">
+      <p>Govt Engg College - Chennai</p>
+      <button onclick="window.open('https://example.com/apply','_blank')">Apply Now</button>
+    </div>
+    <div class="card">
+      <p>Govt Science College - Coimbatore</p>
+      <button onclick="window.open('https://example.com/apply','_blank')">Apply Now</button>
+    </div>
+    <button onclick="navigateTo('courses')">⬅ Back</button>
+  </section>
+
+  <!-- Competitions -->
+  <section id="competitions">
+    <h2>Competitions</h2>
+    <div class="card">
+      <p>Hackathon 2025 - Chennai</p>
+      <button onclick="window.open('https://example.com/apply','_blank')">Apply Now</button>
+    </div>
+    <div class="card">
+      <p>Coding Contest - Bangalore</p>
+      <button onclick="window.open('https://example.com/apply','_blank')">Apply Now</button>
+    </div>
+    <button onclick="navigateTo('home')">⬅ Back</button>
+  </section>
+
+  <!-- Interview Prep -->
+  <section id="interview-prep">
+    <h2>Interview Prep</h2>
+    <button onclick="navigateTo('aptitude')">🧮 Aptitude</button>
+    <button onclick="navigateTo('coding')">👨‍💻 Coding</button>
+    <button onclick="navigateTo('vr')">🎤 VR Interview</button>
+    <button onclick="navigateTo('daily')">📅 Daily Test</button>
+    <button onclick="navigateTo('weekly')">📅 Weekly Test</button><br>
+    <button onclick="navigateTo('home')">⬅ Back</button>
+  </section>
+
+  <!-- Aptitude -->
+  <section id="aptitude">
+    <h2>Aptitude</h2>
+    <div class="card">
+      <p>12 + 15 = ?</p><input id="apt1"><br>
+      <p>25 * 3 = ?</p><input id="apt2"><br>
+      <button onclick="checkApt()">Submit</button>
+    </div>
+    <button onclick="navigateTo('interview-prep')">⬅ Back</button>
+  </section>
+
+  <!-- Coding -->
+  <section id="coding">
+    <h2>Coding</h2>
+    <div class="card">
+      <p>Write Fibonacci program.</p>
+      <textarea rows="4"></textarea>
+      <p>Reverse a string.</p>
+      <textarea rows="4"></textarea>
+    </div>
+    <button onclick="navigateTo('interview-prep')">⬅ Back</button>
+  </section>
+
+  <!-- VR -->
+  <section id="vr">
+    <h2>VR Interview Practice</h2>
+    <div class="card">
+      <p>Tell about yourself:</p>
+      <textarea rows="3"></textarea>
+      <p>Why this company?</p>
+      <textarea rows="3"></textarea>
+    </div>
+    <button onclick="navigateTo('interview-prep')">⬅ Back</button>
+  </section>
+
+  <!-- Daily -->
+  <section id="daily">
+    <h2>Daily Test</h2>
+    <div class="card">
+      <p>45 / 5 = ?</p><input id="d1"><br>
+      <p>Print first 3 primes (pseudo-code)</p>
+      <textarea rows="3"></textarea>
+      <button onclick="alert('Daily Test Submitted!')">Submit</button>
+    </div>
+    <button onclick="navigateTo('interview-prep')">⬅ Back</button>
+  </section>
+
+  <!-- Weekly -->
+  <section id="weekly">
+    <h2>Weekly Test</h2>
+    <div class="card">
+      <p>10 * 12 = ?</p><input id="w1"><br>
+      <p>Factorial of 5 program.</p>
+      <textarea rows="3"></textarea>
+      <p>Describe a challenge you overcame.</p>
+      <textarea rows="3"></textarea>
+      <button onclick="alert('Weekly Test Submitted!')">Submit</button>
+    </div>
+    <button onclick="navigateTo('interview-prep')">⬅ Back</button>
+  </section>
+
+  <script>
+    function navigateTo(id){
+      document.querySelectorAll('section').forEach(s=>s.style.display='none');
+      document.getElementById(id).style.display='block';
+    }
+    function suggestCourse(){
+      let ans=document.getElementById('q1').value;
+      if(ans=="Computer") navigateTo('courses');
+      else navigateTo('courses');
+    }
+    function checkApt(){
+      let s=0;
+      if(document.getElementById('apt1').value=="27") s++;
+      if(document.getElementById('apt2').value=="75") s++;
+      alert("Your score: "+s+"/2");
+    }
+  </script>
+</body>
+</html>
